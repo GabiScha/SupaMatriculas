@@ -1,0 +1,220 @@
+# Modelagem do Sistema — Sistema de Matrículas
+
+## 1. Modelo de Análise — Diagrama de Casos de Uso
+
+### Versão 1.0
+
+```mermaid
+flowchart LR
+    Aluno(["Aluno"])
+    Professor(["Professor"])
+    Secretaria(["Secretaria"])
+    Cobrancas(["Sistema de Cobranças"])
+
+    subgraph SistemaMatriculas["Sistema de Matrículas"]
+        UC01["UC01: Autenticar Usuário"]
+        UC02["UC02: Gerenciar Cursos e Disciplinas"]
+        UC03["UC03: Gerenciar Período de Matrículas"]
+        UC04["UC04: Realizar Matrícula em Disciplinas"]
+        UC05["UC05: Cancelar Matrícula"]
+        UC06["UC06: Notificar Sistema de Cobranças"]
+        UC07["UC07: Consultar Alunos por Disciplina"]
+        UC08["UC08: Consolidar Disciplinas ao Fim do Período"]
+    end
+
+    Aluno --> UC01
+    Aluno --> UC04
+    Aluno --> UC05
+
+    Professor --> UC01
+    Professor --> UC07
+
+    Secretaria --> UC01
+    Secretaria --> UC02
+    Secretaria --> UC03
+    Secretaria --> UC08
+
+    UC04 -.->|"<<include>>"| UC06
+    UC06 --> Cobrancas
+```
+
+## 2. Modelo Arquitetural (MVC + Services + Supabase)
+
+```mermaid
+flowchart TB
+    subgraph Client["Frontend (HTML5 + CSS3 + Bootstrap 5 + JS ES6+)"]
+        Pages["Pages (index, aluno, professor, secretaria)"]
+        Components["Components (Armazém de UI Reutilizável)"]
+        Views["Views (Renderização DOM e Eventos)"]
+        Controllers["Controllers (Orquestração de Fluxos)"]
+        Models["Models (Entidades e Regras de Negócio)"]
+        Services["Services (Acesso a Dados e Integrações)"]
+    end
+
+    subgraph Cloud["Backend-as-a-Service (Supabase)"]
+        Auth["Supabase Auth (Login e Sessão)"]
+        DB["PostgreSQL (Tabelas, Constraints e RLS)"]
+    end
+
+    Billing["Sistema de Cobranças (Notificação Semestral)"]
+
+    Pages --> Views
+    Views --> Components
+    Views <--> Controllers
+    Controllers <--> Models
+    Controllers <--> Services
+    Services <-->|supabase-js| Auth
+    Services <-->|supabase-js| DB
+    Services -.->|Notifica Inscrição| Billing
+```
+
+## 3. Projeto Estrutural — Diagrama de Classes
+
+### Versão 1.0
+
+```mermaid
+classDiagram
+    class Usuario {
+        +string id
+        +string nome
+        +string email
+        +string papel
+        +autenticar(senha) boolean
+    }
+
+    class Aluno {
+        +string matricula
+        +matricularDisciplina(disciplinaId, tipoOpcao) boolean
+        +cancelarMatricula(matriculaId) boolean
+    }
+
+    class Professor {
+        +string departamento
+        +consultarAlunosDisciplina(disciplinaId) array
+    }
+
+    class Secretaria {
+        +criarCurso(nome, creditos) Curso
+        +cadastrarDisciplina(dados) Disciplina
+        +gerenciarPeriodo(dataInicio, dataFim, ativo) PeriodoMatricula
+        +consolidarDisciplinas(periodoId) array
+    }
+
+    class Curso {
+        +string id
+        +string nome
+        +number creditos
+    }
+
+    class Disciplina {
+        +string id
+        +string cursoId
+        +string professorId
+        +string nome
+        +number capacidadeMaxima
+        +number minimoAlunos
+        +string status
+        +possuiVaga(totalMatriculados) boolean
+        +avaliarStatusFinal(totalMatriculados) string
+    }
+
+    class PeriodoMatricula {
+        +string id
+        +string semestre
+        +string dataInicio
+        +string dataFim
+        +boolean ativo
+        +estaAberto(dataReferencia) boolean
+    }
+
+    class Matricula {
+        +string id
+        +string alunoId
+        +string disciplinaId
+        +string periodoId
+        +string tipoOpcao
+        +string status
+    }
+
+    Usuario <|-- Aluno
+    Usuario <|-- Professor
+    Usuario <|-- Secretaria
+    Curso "1" --> "*" Disciplina
+    Professor "1" --> "*" Disciplina
+    Aluno "1" --> "*" Matricula
+    Disciplina "1" --> "*" Matricula
+    PeriodoMatricula "1" --> "*" Matricula
+```
+
+## 4. Modelagem de Dados (Supabase / PostgreSQL)
+
+```mermaid
+erDiagram
+    PROFILES {
+        uuid id PK "FK -> auth.users.id"
+        string nome
+        string email
+        string papel "aluno | professor | secretaria"
+        string matricula "Opcional (aluno)"
+        string departamento "Opcional (professor)"
+        timestamp created_at
+    }
+
+    COURSES {
+        uuid id PK
+        string nome
+        int creditos
+        timestamp created_at
+    }
+
+    SUBJECTS {
+        uuid id PK
+        uuid course_id FK
+        uuid professor_id FK
+        string codigo
+        string nome
+        int capacidade_maxima "Default: 60"
+        int minimo_alunos "Default: 3"
+        string status "aberta | encerrada | ativa | cancelada"
+        timestamp created_at
+    }
+
+    ENROLLMENT_PERIODS {
+        uuid id PK
+        string semestre
+        timestamp data_inicio
+        timestamp data_fim
+        boolean ativo
+    }
+
+    ENROLLMENTS {
+        uuid id PK
+        uuid student_id FK
+        uuid subject_id FK
+        uuid period_id FK
+        string tipo_opcao "obrigatoria | optativa"
+        string status "matriculado | cancelado"
+        timestamp created_at
+    }
+
+    BILLING_NOTIFICATIONS {
+        uuid id PK
+        uuid student_id FK
+        uuid period_id FK
+        int total_disciplinas
+        string status_notificacao "enviada | pendente"
+        timestamp notified_at
+    }
+
+    COURSES ||--o{ SUBJECTS : "contém"
+    PROFILES ||--o{ SUBJECTS : "ministra (professor)"
+    PROFILES ||--o{ ENROLLMENTS : "realiza (aluno)"
+    SUBJECTS ||--o{ ENROLLMENTS : "recebe"
+    ENROLLMENT_PERIODS ||--o{ ENROLLMENTS : "regula"
+    PROFILES ||--o{ BILLING_NOTIFICATIONS : "gera cobrança"
+    ENROLLMENT_PERIODS ||--o{ BILLING_NOTIFICATIONS : "refere-se a"
+```
+
+## 5. Histórico de Atualizações dos Modelos
+
+- **v1.0 (24/11/2026):** Modelagem inicial de Casos de Uso, Arquitetura, Classes e Banco de Dados.
