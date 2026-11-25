@@ -44,7 +44,7 @@
 
 ### O que foi feito
 
-- Criação dos testes de limites de matrícula do aluno (até 4 disciplinas obrigatórias como 1ª opção e até 2 optativas como alternativas, desconsiderando matrículas canceladas).
+- Criação dos testes de limites de matrícula do aluno (até 4 disciplinas obrigatórias como 1 opção e até 2 optativas como alternativas, desconsiderando matrículas canceladas).
 - Criação dos testes de capacidade e quórum da disciplina (bloqueio/encerramento ao atingir 60 alunos e consolidação ao fim do período: cancelada com menos de 3 alunos e ativa com 3 ou mais).
 - Criação dos testes de janela do período de matrículas (bloqueando operações fora do intervalo de datas ou quando o período estiver inativo).
 
