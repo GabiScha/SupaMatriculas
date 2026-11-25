@@ -34,3 +34,21 @@
 
 - Implementar a suíte de testes unitários em `tests/unit/` antes da codificação das regras de negócio.
 - Criar os stubs dos módulos/classes em `js/` alinhados ao Diagrama de Classes.
+
+## [25/11/2026] — Implementação da Suíte de Testes Unitários
+
+### Decisões Tomadas
+
+- Adoção do runner nativo do Node.js (`node:test` e `node:assert/strict`) para manter os testes unitários leves e sem dependências externas desnecessárias.
+- Divisão da suíte de testes unitários em três módulos focados nas regras críticas de negócio (`matriculaLimites.test.js`, `disciplinaCapacidade.test.js` e `periodoMatricula.test.js`).
+
+### O que foi feito
+
+- Criação dos testes de limites de matrícula do aluno (até 4 disciplinas obrigatórias como 1ª opção e até 2 optativas como alternativas, desconsiderando matrículas canceladas).
+- Criação dos testes de capacidade e quórum da disciplina (bloqueio/encerramento ao atingir 60 alunos e consolidação ao fim do período: cancelada com menos de 3 alunos e ativa com 3 ou mais).
+- Criação dos testes de janela do período de matrículas (bloqueando operações fora do intervalo de datas ou quando o período estiver inativo).
+
+### Próximos passos / Pendências
+
+- Criar os stubs iniciais das classes e módulos em `js/` alinhados ao Diagrama de Classes.
+- Conectar os testes unitários aos módulos reais da camada de domínio (`js/models/` e `js/utils/`).
