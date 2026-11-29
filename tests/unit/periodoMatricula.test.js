@@ -1,53 +1,36 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-
-function estaDentroDoPeriodo({ dataAtual, dataInicio, dataFim, ativo }) {
-  if (!ativo) return false;
-
-  const atual = new Date(dataAtual).getTime();
-  const inicio = new Date(dataInicio).getTime();
-  const fim = new Date(dataFim).getTime();
-
-  return atual >= inicio && atual <= fim;
-}
+import { PeriodoMatricula } from "../../js/models/PeriodoMatricula.js";
 
 describe("Validação da janela do período de matrículas", () => {
-  const periodo = {
+  const periodo = new PeriodoMatricula({
+    id: "p1",
+    semestre: "2026/2",
     dataInicio: "2026-11-20T00:00:00Z",
     dataFim: "2026-11-30T23:59:59Z",
     ativo: true,
-  };
+  });
 
   it("permite operação quando a data está dentro do período ativo", () => {
-    const ok = estaDentroDoPeriodo({
-      ...periodo,
-      dataAtual: "2026-11-25T11:50:00Z",
-    });
-    assert.equal(ok, true);
+    assert.equal(periodo.estaAberto("2026-11-29T14:22:00Z"), true);
   });
 
   it("bloqueia operação antes do início do período", () => {
-    const ok = estaDentroDoPeriodo({
-      ...periodo,
-      dataAtual: "2026-11-19T23:59:59Z",
-    });
-    assert.equal(ok, false);
+    assert.equal(periodo.estaAberto("2026-11-19T23:59:59Z"), false);
   });
 
   it("bloqueia operação após o término do período", () => {
-    const ok = estaDentroDoPeriodo({
-      ...periodo,
-      dataAtual: "2026-12-01T00:00:00Z",
-    });
-    assert.equal(ok, false);
+    assert.equal(periodo.estaAberto("2026-12-01T00:00:00Z"), false);
   });
 
   it("bloqueia operação se o período estiver marcado como inativo", () => {
-    const ok = estaDentroDoPeriodo({
-      ...periodo,
+    const inativo = new PeriodoMatricula({
+      id: "p2",
+      semestre: "2026/2",
+      dataInicio: "2026-11-20T00:00:00Z",
+      dataFim: "2026-11-30T23:59:59Z",
       ativo: false,
-      dataAtual: "2026-11-25T11:50:00Z",
     });
-    assert.equal(ok, false);
+    assert.equal(inativo.estaAberto("2026-11-29T14:22:00Z"), false);
   });
 });

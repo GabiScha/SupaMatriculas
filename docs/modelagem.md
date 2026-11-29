@@ -70,7 +70,7 @@ flowchart TB
 
 ## 3. Projeto Estrutural — Diagrama de Classes
 
-### Versão 1.0
+### Versão 1.1 — Entidades de Domínio (`js/models/`)
 
 ```mermaid
 classDiagram
@@ -146,6 +146,88 @@ classDiagram
     PeriodoMatricula "1" --> "*" Matricula
 ```
 
+### Versão 1.1 — Camadas de Aplicação (`js/controllers/` e `js/services/`)
+
+```mermaid
+classDiagram
+    class AuthController {
+        -AuthService authService
+        -AuthView authView
+        +inicializar() Promise~void~
+        +realizarLogin(email, senha) Promise~void~
+        +realizarLogout() Promise~void~
+    }
+
+    class StudentController {
+        -CurriculumService curriculumService
+        -EnrollmentService enrollmentService
+        -BillingService billingService
+        -StudentView studentView
+        +carregarPainelAluno(alunoId) Promise~void~
+        +matricularEmDisciplina(alunoId, disciplinaId, tipoOpcao) Promise~void~
+        +cancelarMatricula(alunoId, matriculaId) Promise~void~
+        +confirmarInscricaoSemestre(alunoId, periodoId) Promise~void~
+    }
+
+    class ProfessorController {
+        -CurriculumService curriculumService
+        -EnrollmentService enrollmentService
+        -ProfessorView professorView
+        +carregarDisciplinasProfessor(professorId) Promise~void~
+        +carregarAlunosDaDisciplina(disciplinaId) Promise~void~
+    }
+
+    class SecretaryController {
+        -CurriculumService curriculumService
+        -EnrollmentService enrollmentService
+        -SecretaryView secretaryView
+        +carregarPainelSecretaria() Promise~void~
+        +cadastrarCurso(dadosCurso) Promise~void~
+        +cadastrarDisciplina(dadosDisciplina) Promise~void~
+        +salvarPeriodoMatricula(dadosPeriodo) Promise~void~
+        +consolidarTurmasAoFimDoPeriodo(periodoId) Promise~void~
+    }
+
+    class AuthService {
+        +login(email, senha) Promise~object~
+        +logout() Promise~void~
+        +obterSessaoAtual() Promise~object~
+        +buscarPerfil(usuarioId) Promise~object~
+    }
+
+    class CurriculumService {
+        +listarCursos() Promise~array~
+        +criarCurso(dadosCurso) Promise~object~
+        +listarDisciplinas(filtros) Promise~array~
+        +criarDisciplina(dadosDisciplina) Promise~object~
+        +atualizarStatusDisciplina(disciplinaId, novoStatus) Promise~object~
+        +obterPeriodoAtivo() Promise~object~
+        +salvarPeriodoMatricula(dadosPeriodo) Promise~object~
+    }
+
+    class EnrollmentService {
+        +listarMatriculasDoAluno(alunoId, periodoId) Promise~array~
+        +contarInscritosDisciplina(disciplinaId, periodoId) Promise~number~
+        +registrarMatricula(dadosMatricula) Promise~object~
+        +cancelarMatricula(matriculaId) Promise~object~
+        +listarAlunosPorDisciplina(disciplinaId, periodoId) Promise~array~
+    }
+
+    class BillingService {
+        +notificarInscricaoSemestre(dados) Promise~object~
+        +consultarNotificacoesPorAluno(alunoId, periodoId) Promise~array~
+    }
+
+    AuthController --> AuthService
+    StudentController --> CurriculumService
+    StudentController --> EnrollmentService
+    StudentController --> BillingService
+    ProfessorController --> CurriculumService
+    ProfessorController --> EnrollmentService
+    SecretaryController --> CurriculumService
+    SecretaryController --> EnrollmentService
+```
+
 ## 4. Modelagem de Dados (Supabase / PostgreSQL)
 
 ```mermaid
@@ -217,4 +299,5 @@ erDiagram
 
 ## 5. Histórico de Atualizações dos Modelos
 
-- **v1.0 (24/11/2026):** Modelagem inicial de Casos de Uso, Arquitetura, Classes e Banco de Dados.
+- **v1.0 (24/11/2026):** Modelagem inicial de Casos de Uso, Arquitetura, Classes de Domínio e Banco de Dados.
+- **v1.1 (25/11/2026):** Inclusão do Diagrama de Classes das camadas de aplicação (`Controllers` e `Services`) alinhado aos stubs estruturados em `js/controllers/` e `js/services/`.
