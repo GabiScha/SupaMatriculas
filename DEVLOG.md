@@ -52,3 +52,24 @@
 
 - Criar os stubs iniciais das classes e módulos em `js/` alinhados ao Diagrama de Classes.
 - Conectar os testes unitários aos módulos reais da camada de domínio (`js/models/` e `js/utils/`).
+
+## [29/11/2026] — Implementação Completa do Back-end, Integração Supabase, Testes
+
+### Decisões Tomadas
+
+- Separação entre regras simples nas entidades de domínio (`Disciplina` e `PeriodoMatricula`) e regras compostas em `js/utils/regrasMatricula.js` (limites de 4 obrigatórias / 2 optativas, período vigente, vaga disponível e bloqueio de matrícula duplicada).
+- Reabertura automática de disciplinas encerradas por lotação caso ocorra cancelamento dentro do período ativo, mantendo o total de inscritos abaixo de 60.
+- Criação de páginas HTML mínimas com Bootstrap 5 (`index.html`, `pages/secretaria.html`, `pages/aluno.html` e `pages/professor.html`) para validar todo o fluxo com o Supabase antes da etapa de UI/UX.
+
+### O que foi feito
+
+- Implementação das regras de negócio em `js/models/Disciplina.js`, `js/models/PeriodoMatricula.js` e `js/utils/regrasMatricula.js`.
+- Correção do nome do arquivo `Disciplina.js` em `js/models/` para resolver erro de carregamento de módulo ES6.
+- Criação do banco de dados no Supabase (tabelas `profiles`, `courses`, `subjects`, `enrollment_periods`, `enrollments` e `billing_notifications`, constraints) e vinculação dos usuários de teste (`aluno`, `professor` e `secretaria`).
+- Implementação completa das camadas `js/services/` (`supabaseClient`, `authService`, `curriculumService`, `enrollmentService`, `billingService`) e `js/controllers/` (`authController`, `studentController`, `professorController`, `secretaryController`).
+- Conexão da suíte de testes unitários (`tests/unit/`) aos módulos reais de domínio e validação manual completa dos fluxos de login, cadastro de currículo/período, matrícula, cancelamento, notificação de cobrança, consulta de turmas e consolidação ao fim do período.
+
+### Próximos passos / Pendências
+
+- Desenvolver a camada visual completa (`components/`, `views/` e estilos customizados com Bootstrap 5) substituindo as telas de teste.
+- Atualizar `docs/modelagem.md` e `README.md` com o histórico final de evolução e capturas de tela da interface pronta.
