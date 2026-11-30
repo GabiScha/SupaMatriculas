@@ -73,3 +73,24 @@
 
 - Desenvolver a camada visual completa (`components/`, `views/` e estilos customizados com Bootstrap 5) substituindo as telas de teste.
 - Atualizar `docs/modelagem.md` e `README.md` com o histórico final de evolução e capturas de tela da interface pronta.
+
+## [30/11/2026] — Camada Visual com Bootstrap 5, UI Components, Revisão de Fluxos e Deploy na Vercel
+
+### Decisões Tomadas
+
+- Manutenção do fluxo de autenticação exclusivamente via login com e-mail e senha (sem autocadastro público), em conformidade com a especificação do sistema.
+- Organização da camada visual em `assets/css/`, `components/` (componentes de UI reutilizáveis), `js/views/` e `js/pages/` (scripts de inicialização por rota/página), integrados aos `Controllers` e `Services` já validados.
+- Reversão das alterações propostas na última revisão de consistência para manter a modelagem e a estrutura alinhadas ao planejamento adotado no projeto.
+- Publicação do front-end estático na Vercel (sem necessidade de build command), mantendo persistência e autenticação no Supabase.
+
+### O que foi feito
+
+- Geração e refinamento da estrutura visual com Bootstrap 5 e estilos customizados (`theme.css`, `components.css`, `login.css`).
+- Criação dos componentes reutilizáveis em `components/` (`BrandMark`, `ConfirmModal`, `DataTable`, `DisciplinaItem`, `EmptyState`, `Feedback`, `GradeSlots`, `Navbar`, `OccupancyMeter`, `PeriodoBanner`, `StatusBadge`).
+- Criação e auditoria das views em `js/views/` e scripts de página em `js/pages/` para `index.html`, `pages/aluno.html`, `pages/professor.html` e `pages/secretaria.html`, validando imports ES6, estados visuais e fluxos ponta a ponta com o Supabase conectado.
+- Inclusão da indicação dos logins de exemplo (`aluno@email.com`, `professor@email.com`, `secretaria@email.com`) no `index.html`.
+- Reversão das mudanças da última passada de revisão e deploy da aplicação na Vercel.
+
+### Próximos passos / Pendências
+
+- Finalizar o `README.md` (seguindo o template da disciplina), incluindo referência ao PDF da atividade em `docs/`, comparação entre os modelos iniciais e o protótipo entregue, link do deploy e capturas de tela da interface.
