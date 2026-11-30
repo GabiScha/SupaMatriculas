@@ -15,6 +15,17 @@ export class StudentController {
     this.studentView = studentView;
   }
 
+  // NOVO: devolve { [disciplinaId]: totalMatriculados } para o período informado.
+  async contarInscritosPorDisciplina(disciplinas, periodoId = null) {
+    const pares = await Promise.all(
+      disciplinas.map(async (d) => [
+        d.id,
+        await this.enrollmentService.contarInscritosDisciplina(d.id, periodoId),
+      ]),
+    );
+    return Object.fromEntries(pares);
+  }
+
   async carregarPainelAluno(alunoId) {
     const periodoRaw = await this.curriculumService.obterPeriodoAtivo();
     const periodo = periodoRaw
@@ -33,10 +44,17 @@ export class StudentController {
       periodo?.id ?? null,
     );
 
+    // NOVO (aditivo): ocupação de cada turma, usada pela UI para mostrar vagas e quórum.
+    const inscritosPorDisciplina = await this.contarInscritosPorDisciplina(
+      disciplinasRaw,
+      periodo?.id ?? null,
+    );
+
     const estado = {
       periodo,
       disciplinas: disciplinasRaw,
       matriculas,
+      inscritosPorDisciplina,
     };
 
     this.studentView?.renderizarPainel?.(estado);

@@ -1,0 +1,256 @@
+/* =============================================================
+   SupaMatriculas · components.css
+   Estilos dos componentes reutilizáveis em /components/*.js
+   ============================================================= */
+
+/* ---------- Navbar ---------- */
+.sm-navbar { background: var(--sm-brand-deep); color: #fff; padding: 0.75rem 0; }
+.sm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-family: var(--sm-font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.sm-brand-mark { color: var(--sm-marigold); }
+.sm-user-nome { font-weight: 600; line-height: 1.2; }
+.sm-user-papel { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.78); }
+.sm-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  font-weight: 700;
+}
+
+/* ---------- Feedback: toasts e alertas ---------- */
+.sm-toasts {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(380px, calc(100vw - 2rem));
+}
+.sm-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--sm-radius-sm);
+  border: 1px solid;
+  box-shadow: 0 6px 20px rgba(20, 28, 84, 0.18);
+  font-size: 0.9375rem;
+}
+.sm-toast > i { margin-top: 0.15rem; }
+.sm-toast-texto { flex: 1; }
+.sm-toast .btn-close { font-size: 0.7rem; margin-top: 0.2rem; }
+.sm-toast-success { background: #eaf7f1; border-color: #9fd6c0; color: #064d3a; }
+.sm-toast-danger { background: #fdeceb; border-color: #eba9a5; color: #7c1913; }
+.sm-toast-warning,
+.sm-toast-info { background: #fff6dc; border-color: #ecce86; color: #5e3d00; }
+
+.sm-alert { display: flex; gap: 0.6rem; align-items: flex-start; margin-bottom: 0; }
+.sm-alert > i { margin-top: 0.2rem; }
+
+/* ---------- Badges ---------- */
+.sm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.sm-badge-ok { background: var(--sm-ok-tint); color: #075c45; }
+.sm-badge-bad { background: var(--sm-bad-tint); color: #8f1d17; }
+.sm-badge-warn { background: var(--sm-warn-tint); color: var(--sm-warn); }
+.sm-badge-brand { background: var(--sm-brand-tint); color: var(--sm-brand-dark); }
+.sm-badge-neutral { background: #e9ebf2; color: #3d475f; }
+
+/* ---------- Medidor de ocupação ---------- */
+.sm-meter { margin-top: 0.55rem; font-variant-numeric: tabular-nums; }
+.sm-meter-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: #e3e7f1;
+}
+.sm-meter-fill { height: 100%; border-radius: 999px; background: var(--sm-ok); }
+.sm-meter-abaixo .sm-meter-fill { background: var(--sm-marigold); }
+.sm-meter-lotada .sm-meter-fill { background: var(--sm-bad); }
+.sm-meter-quorum {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background: var(--sm-ink);
+  opacity: 0.55;
+}
+.sm-meter-texto {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--sm-ink-soft);
+}
+.sm-meter-contagem { font-weight: 700; color: var(--sm-ink); }
+
+/* ---------- Faixa do período ---------- */
+.sm-periodo {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--sm-radius);
+  border: 1px solid;
+}
+.sm-periodo > i { font-size: 1.25rem; line-height: 1.3; }
+.sm-periodo strong { display: block; }
+.sm-periodo-ok { background: var(--sm-ok-tint); border-color: #9fd6c0; color: #064d3a; }
+.sm-periodo-aviso { background: var(--sm-warn-tint); border-color: #ecce86; color: #5e3d00; }
+.sm-periodo-fechado { background: #e9ebf2; border-color: var(--sm-line); color: #2f3850; }
+
+/* ---------- Grade do aluno (slots) ---------- */
+.sm-slot-grupo + .sm-slot-grupo { margin-top: 1.1rem; }
+.sm-slot-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.sm-slot-contagem { font-family: var(--sm-font-body); font-size: 0.8125rem; font-weight: 600; color: var(--sm-ink-soft); }
+.sm-slot-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.sm-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 54px;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--sm-radius-sm);
+}
+.sm-slot-cheio {
+  justify-content: space-between;
+  background: var(--sm-brand-tint);
+  border: 1px solid #c9d0f2;
+  border-left: 4px solid var(--sm-brand);
+}
+.sm-slot-cheio.sm-slot-optativa { background: #fff8e6; border-color: #f0dba1; border-left-color: var(--sm-marigold); }
+.sm-slot-vazio { border: 2px dashed var(--sm-line); color: var(--sm-ink-soft); font-size: 0.9rem; }
+.sm-slot-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.sm-slot-codigo { font-weight: 700; font-size: 0.8125rem; color: var(--sm-brand-dark); }
+.sm-slot-nome { font-size: 0.9375rem; overflow-wrap: anywhere; }
+.sm-slot-cancelar { color: var(--sm-bad); font-weight: 600; white-space: nowrap; }
+.sm-slot-cancelar:hover:not(:disabled) { background: var(--sm-bad-tint); color: #8f1d17; }
+.sm-slot-cancelar:disabled { color: var(--sm-ink-soft); }
+
+/* ---------- Catálogo de disciplinas ---------- */
+.sm-catalogo-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.sm-busca { flex: 1 1 240px; max-width: 340px; }
+
+.sm-disc {
+  display: grid;
+  gap: 0.75rem 1.25rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--sm-line);
+}
+.sm-disc:first-child { border-top: 0; }
+@media (min-width: 768px) {
+  .sm-disc { grid-template-columns: minmax(0, 1.4fr) minmax(170px, 1fr) minmax(190px, auto); align-items: start; }
+}
+.sm-disc-matriculada { box-shadow: inset 3px 0 0 var(--sm-brand); padding-left: 0.9rem; }
+.sm-disc-cancelada .sm-disc-nome { color: var(--sm-ink-soft); }
+.sm-disc-codigo { font-weight: 700; font-size: 0.875rem; color: var(--sm-brand-dark); }
+.sm-disc-nome { margin: 0.1rem 0 0.3rem; font-size: 1.05rem; }
+.sm-disc-meta { margin: 0; font-size: 0.875rem; color: var(--sm-ink-soft); }
+.sm-disc-botoes { display: flex; flex-direction: column; gap: 0.5rem; }
+.sm-disc-dica { margin: 0.4rem 0 0; font-size: 0.8125rem; color: var(--sm-ink-soft); }
+.sm-disc-situacao { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; font-size: 0.875rem; color: var(--sm-ink-soft); }
+.sm-disc-situacao-ok { color: #075c45; font-weight: 600; }
+.sm-disc-situacao .sm-badge { margin-left: 0.15rem; }
+
+/* ---------- Tabelas ---------- */
+.sm-table { --bs-table-bg: transparent; font-variant-numeric: tabular-nums; }
+.sm-table thead th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sm-ink-soft);
+  border-bottom: 2px solid var(--sm-line);
+  white-space: nowrap;
+}
+.sm-table tbody th { font-weight: 600; }
+.sm-col-meter { min-width: 190px; }
+
+/* ---------- Estado vazio ---------- */
+.sm-empty { text-align: center; padding: 2.25rem 1rem; color: var(--sm-ink-soft); }
+.sm-empty > i { font-size: 2rem; color: #9aa3bd; }
+.sm-empty-titulo { margin: 0.5rem 0 0.2rem; font-weight: 700; color: var(--sm-ink); }
+.sm-empty-desc { margin: 0 auto; max-width: 42ch; font-size: 0.9375rem; }
+
+/* ---------- Lista de disciplinas (professor) ---------- */
+.sm-lista { display: grid; gap: 0.4rem; }
+.sm-lista-item {
+  display: grid;
+  gap: 0.2rem;
+  text-align: left;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: var(--sm-surface);
+  border: 1px solid var(--sm-line);
+  border-radius: var(--sm-radius-sm);
+  color: inherit;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.sm-lista-item:hover:not(:disabled) { background: var(--sm-brand-tint); }
+.sm-lista-item.is-ativa { background: var(--sm-brand-tint); border-color: var(--sm-brand); box-shadow: inset 4px 0 0 var(--sm-brand); }
+.sm-lista-item:disabled { opacity: 0.7; }
+.sm-lista-codigo { font-weight: 700; font-size: 0.8125rem; color: var(--sm-brand-dark); }
+.sm-lista-nome { font-weight: 500; }
+.sm-lista-item .sm-badge { justify-self: start; margin-top: 0.2rem; }
+
+.sm-turma-topo { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
+.sm-turma-resumo { max-width: 420px; margin-bottom: 1.25rem; }
+.sm-turma-resumo .sm-meter { margin-top: 0; margin-bottom: 0.5rem; }
+
+/* ---------- Abas da secretaria ---------- */
+.sm-tabs { gap: 0.25rem; border-bottom: 1px solid var(--sm-line); flex-wrap: nowrap; overflow-x: auto; }
+.sm-tabs .nav-link {
+  color: var(--sm-ink-soft);
+  font-weight: 600;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.sm-tabs .nav-link:hover { color: var(--sm-brand-dark); }
+.sm-tabs .nav-link.active { color: var(--sm-brand-dark); background: transparent; border-bottom-color: var(--sm-brand); }
+.sm-tab-contagem:not(:empty) {
+  margin-left: 0.45rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #e3e7f1;
+  color: var(--sm-ink);
+  font-size: 0.75rem;
+}
+
+/* ---------- Modal ---------- */
+.sm-modal { border: 0; border-radius: var(--sm-radius); }
+.sm-modal .modal-header,
+.sm-modal .modal-footer { border-color: var(--sm-line); }

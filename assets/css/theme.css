@@ -1,0 +1,158 @@
+/* =============================================================
+   SupaMatriculas · theme.css
+   Tokens de design e ajustes globais sobre o Bootstrap 5.3.
+   Carregue DEPOIS do CSS do Bootstrap.
+   ============================================================= */
+
+:root {
+  /* Paleta */
+  --sm-ink: #1e2638;
+  --sm-ink-soft: #55607a;
+  --sm-brand: #2b3a9e;
+  --sm-brand-dark: #1b2670;
+  --sm-brand-deep: #141c54;
+  --sm-brand-tint: #e8ebfa;
+  --sm-paper: #f4f5f9;
+  --sm-surface: #ffffff;
+  --sm-line: #d8dce8;
+  --sm-marigold: #e8a317;
+  --sm-ok: #0b7a5b;
+  --sm-ok-tint: #ddf3ea;
+  --sm-warn: #8a5800;
+  --sm-warn-tint: #fff0cc;
+  --sm-bad: #b3261e;
+  --sm-bad-tint: #fbe4e2;
+
+  /* Forma */
+  --sm-radius: 10px;
+  --sm-radius-sm: 6px;
+
+  /* Tipografia */
+  --sm-font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+  --sm-font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Variáveis do Bootstrap apontando para os tokens acima */
+  --bs-body-font-family: var(--sm-font-body);
+  --bs-body-color: var(--sm-ink);
+  --bs-body-bg: var(--sm-paper);
+  --bs-secondary-color: var(--sm-ink-soft);
+  --bs-border-color: var(--sm-line);
+  --bs-border-radius: var(--sm-radius-sm);
+  --bs-primary: var(--sm-brand);
+  --bs-primary-rgb: 43, 58, 158;
+  --bs-link-color: var(--sm-brand);
+  --bs-link-color-rgb: 43, 58, 158;
+  --bs-link-hover-color: var(--sm-brand-dark);
+  --bs-link-hover-color-rgb: 27, 38, 112;
+}
+
+body {
+  font-family: var(--sm-font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--sm-font-display);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+}
+h1 { font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.25rem); }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+
+/* ---------- Acessibilidade ---------- */
+:focus-visible {
+  outline: 3px solid var(--sm-brand);
+  outline-offset: 2px;
+}
+.sm-navbar :focus-visible,
+.sm-login-aside :focus-visible { outline-color: #fff; }
+
+.sm-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--sm-brand-deep);
+  color: #fff;
+  border-radius: var(--sm-radius-sm);
+  text-decoration: none;
+}
+.sm-skip-link:focus { top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Bootstrap: botões e campos ---------- */
+.btn { font-weight: 600; }
+
+.btn-primary {
+  --bs-btn-bg: var(--sm-brand);
+  --bs-btn-border-color: var(--sm-brand);
+  --bs-btn-hover-bg: var(--sm-brand-dark);
+  --bs-btn-hover-border-color: var(--sm-brand-dark);
+  --bs-btn-active-bg: var(--sm-brand-deep);
+  --bs-btn-active-border-color: var(--sm-brand-deep);
+  --bs-btn-disabled-bg: var(--sm-brand);
+  --bs-btn-disabled-border-color: var(--sm-brand);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--sm-brand);
+  --bs-btn-border-color: var(--sm-brand);
+  --bs-btn-hover-bg: var(--sm-brand);
+  --bs-btn-hover-border-color: var(--sm-brand);
+  --bs-btn-active-bg: var(--sm-brand-dark);
+  --bs-btn-active-border-color: var(--sm-brand-dark);
+  --bs-btn-disabled-color: var(--sm-brand);
+  --bs-btn-disabled-border-color: var(--sm-brand);
+}
+
+.form-label { font-weight: 600; font-size: 0.9375rem; }
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--sm-brand);
+  box-shadow: 0 0 0 0.25rem rgba(43, 58, 158, 0.2);
+}
+.form-check-input:checked { background-color: var(--sm-brand); border-color: var(--sm-brand); }
+.form-text { color: var(--sm-ink-soft); }
+
+/* ---------- Estrutura de página ---------- */
+.sm-page-header { padding: 2rem 0 1.5rem; }
+.sm-page-header h1 { margin-bottom: 0.35rem; }
+.sm-page-sub { color: var(--sm-ink-soft); margin-bottom: 0; max-width: 62ch; }
+
+.sm-panel {
+  background: var(--sm-surface);
+  border: 1px solid var(--sm-line);
+  border-radius: var(--sm-radius);
+  padding: 1.25rem;
+}
+.sm-panel-titulo { font-size: 1.1rem; margin-bottom: 1rem; }
+
+.sm-nota { font-size: 0.875rem; color: var(--sm-ink-soft); margin-bottom: 0.9rem; }
+
+.sm-carregando {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 3rem 0;
+  color: var(--sm-ink-soft);
+  justify-content: center;
+}
+
+.sm-sticky { position: sticky; top: 1rem; }
+@media (max-width: 991.98px) { .sm-sticky { position: static; } }
+
+/* Enquanto uma ação está em andamento, bloqueia novos cliques nos botões de ação */
+.sm-ocupado [data-acao] { pointer-events: none; }
+.sm-ocupado [data-acao]:not(:disabled) { opacity: 0.7; }

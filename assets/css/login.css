@@ -1,0 +1,53 @@
+/* =============================================================
+   SupaMatriculas · login.css
+   Layout exclusivo da tela de login (index.html).
+   ============================================================= */
+
+.sm-login { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+@media (min-width: 992px) { .sm-login { grid-template-columns: minmax(380px, 5fr) 6fr; } }
+
+.sm-login-aside {
+  background: var(--sm-brand-deep);
+  color: #fff;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+@media (min-width: 992px) {
+  .sm-login-aside { padding: 3.5rem; justify-content: space-between; }
+}
+
+.sm-login-destaque { display: flex; flex-direction: column; gap: 1.75rem; }
+.sm-login-grade { color: var(--sm-marigold); width: min(100%, 240px); height: auto; }
+.sm-login-titulo {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--sm-font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 1.1rem + 2.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.sm-login-regras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+  max-width: 40ch;
+  color: rgba(255, 255, 255, 0.88);
+}
+.sm-login-regras li { display: flex; gap: 0.7rem; align-items: flex-start; }
+.sm-login-regras i { color: var(--sm-marigold); margin-top: 0.2rem; }
+
+/* No celular o painel vira só um cabeçalho com marca e título */
+@media (max-width: 991.98px) {
+  .sm-login-grade, .sm-login-regras { display: none; }
+  .sm-login-destaque { gap: 0; }
+}
+
+.sm-login-main { display: grid; place-items: center; padding: 2rem 1.25rem; }
+.sm-login-box { width: 100%; max-width: 420px; }
+.sm-login-box h1 { margin-bottom: 0.4rem; }
+.sm-login-box .sm-page-sub { margin-bottom: 1.5rem; }

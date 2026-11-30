@@ -39,6 +39,18 @@ export class SecretaryController {
     return periodo;
   }
 
+  // NOVO: { [disciplinaId]: inscritos } de um período, sem alterar nada no banco.
+  async obterOcupacaoPorDisciplina(periodoId) {
+    const disciplinas = await this.curriculumService.listarDisciplinas();
+    const pares = await Promise.all(
+      disciplinas.map(async (d) => [
+        d.id,
+        await this.enrollmentService.contarInscritosDisciplina(d.id, periodoId),
+      ]),
+    );
+    return Object.fromEntries(pares);
+  }
+
   async consolidarTurmasAoFimDoPeriodo(periodoId) {
     const disciplinasRaw = await this.curriculumService.listarDisciplinas();
     const resultados = [];

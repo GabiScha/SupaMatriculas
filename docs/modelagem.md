@@ -38,17 +38,21 @@ flowchart LR
     UC06 --> Cobrancas
 ```
 
-## 2. Modelo Arquitetural (MVC + Services + Supabase)
+## 2. Modelo Arquitetural (MVC + Services + Components + Supabase)
+
+### Versão 1.2
 
 ```mermaid
 flowchart TB
     subgraph Client["Frontend (HTML5 + CSS3 + Bootstrap 5 + JS ES6+)"]
-        Pages["Pages (index, aluno, professor, secretaria)"]
-        Components["Components (Armazém de UI Reutilizável)"]
-        Views["Views (Renderização DOM e Eventos)"]
-        Controllers["Controllers (Orquestração de Fluxos)"]
-        Models["Models (Entidades e Regras de Negócio)"]
-        Services["Services (Acesso a Dados e Integrações)"]
+        Pages["Pages HTML (index, aluno, professor, secretaria)"]
+        EntryJS["Entry Points (js/pages/*.page.js & pageShell.js)"]
+        Components["Components (components/*.js)"]
+        Views["Views (js/views/*.js)"]
+        Controllers["Controllers (js/controllers/*.js)"]
+        Models["Models & Utils (js/models/*.js, regrasMatricula.js)"]
+        Services["Services (js/services/*.js)"]
+        Styles["Styles (assets/css/*.css)"]
     end
 
     subgraph Cloud["Backend-as-a-Service (Supabase)"]
@@ -58,11 +62,14 @@ flowchart TB
 
     Billing["Sistema de Cobranças (Notificação Semestral)"]
 
-    Pages --> Views
+    Pages --> EntryJS
+    Pages --> Styles
+    EntryJS --> Views
+    EntryJS --> Controllers
     Views --> Components
-    Views <--> Controllers
-    Controllers <--> Models
-    Controllers <--> Services
+    Views --> Controllers
+    Controllers --> Models
+    Controllers --> Services
     Services <-->|supabase-js| Auth
     Services <-->|supabase-js| DB
     Services -.->|Notifica Inscrição| Billing
@@ -146,7 +153,7 @@ classDiagram
     PeriodoMatricula "1" --> "*" Matricula
 ```
 
-### Versão 1.1 — Camadas de Aplicação (`js/controllers/` e `js/services/`)
+### Versão 1.2 — Camadas de Aplicação e Apresentação (`js/controllers/`, `js/services/`, `js/views/`, `js/pages/`)
 
 ```mermaid
 classDiagram
@@ -301,3 +308,4 @@ erDiagram
 
 - **v1.0 (24/11/2026):** Modelagem inicial de Casos de Uso, Arquitetura, Classes de Domínio e Banco de Dados.
 - **v1.1 (25/11/2026):** Inclusão do Diagrama de Classes das camadas de aplicação (`Controllers` e `Services`) alinhado aos stubs estruturados em `js/controllers/` e `js/services/`.
+- **v1.2 (30/11/2026):** Atualização do modelo arquitetural e estrutural para refletir a camada de apresentação com Bootstrap 5, componentes reutilizáveis em `components/`, views em `js/views/`, scripts de página em `js/pages/`, estilos em `assets/css/` e regras compostas em `js/utils/regrasMatricula.js`.
