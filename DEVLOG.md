@@ -94,3 +94,21 @@
 ### Próximos passos / Pendências
 
 - Finalizar o `README.md` (seguindo o template da disciplina), incluindo referência ao PDF da atividade em `docs/`, comparação entre os modelos iniciais e o protótipo entregue, link do deploy e capturas de tela da interface.
+
+## [01/12/2026] — Finalização da Documentação, Capturas de Tela, Licença e Encerramento do Projeto
+
+### Decisões Tomadas
+
+- Adoção do arquivo local `LICENCE` na raiz do repositório para referenciar diretamente a licença MIT no `README.md`.
+- Inclusão das capturas de tela das interfaces reais (`login`, `aluno`, `professor` e `secretaria`) em `docs/img/` para evidenciar o protótipo entregue e a aderência aos requisitos do Laboratório 03.
+
+### O que foi feito
+
+- Limpeza do registro duplicado na tabela `courses` no Supabase.
+- Atualização do `docs/modelagem.md` (v1.2) refletindo a camada de apresentação com Bootstrap 5, componentes reutilizáveis e scripts de entrada de página.
+- Preenchimento completo do `README.md` seguindo o template da disciplina, incluindo histórias de usuário, arquitetura, comparação entre modelagem inicial e protótipo entregue, link do deploy na Vercel, referência ao enunciado em `docs/` e capturas de tela das páginas.
+- Criação do arquivo `LICENCE` no repositório e vinculação no `README.md`.
+
+### Próximos passos / Pendências
+
+- Nenhuma pendência técnica ou documental, projeto concluído, publicado na Vercel e pronto para entrega e apresentação final.
